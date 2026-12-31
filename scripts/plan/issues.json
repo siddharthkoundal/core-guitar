@@ -1,0 +1,571 @@
+{
+  "roadmap_url": "https://github.com/siddharthkoundal/core-guitar/blob/main/docs/plan/roadmap.md",
+  "repo_blob_url": "https://github.com/siddharthkoundal/core-guitar/blob/main",
+  "roadmap_sections": {
+    "definition-of-done": "Definition of done",
+    "timeline": "Timeline",
+    "phase-0-setup-jan-13": "Phase 0: Setup",
+    "phase-1-real-accuracy-m0-weeks-12": "Phase 1: Real accuracy, M0",
+    "phase-2-grounded-coach-rag-v1-weeks-35": "Phase 2: Grounded coach, RAG v1",
+    "phase-3-hosted-backbone-weeks-69": "Phase 3: Hosted backbone",
+    "phase-4-scale-and-harden-weeks-1012": "Phase 4: Scale and harden",
+    "phase-5-polish-and-ship-mar-29--apr-11": "Phase 5: Polish and ship",
+    "phase-6-tabgraph-weeks-1517": "Phase 6: TabGraph",
+    "phase-7-jamroom-weeks-1821": "Phase 7: JamRoom",
+    "phase-8-tonelab-weeks-2224": "Phase 8: ToneLab",
+    "nfr-targets": "NFR targets",
+    "slip-policy": "Slip policy"
+  },
+  "week_exit_criteria": [
+    "Week's work merged to `main` in one PR with CI green.",
+    "Metric recorded in `docs/log.md`."
+  ],
+  "default_metric": "Not specified by the roadmap for this week. Choose one at the start of the week and record it in `docs/log.md` (roadmap: each week ends with one recorded metric).",
+  "labels": [
+    {"name": "phase:0", "color": "0052CC", "description": "Phase 0: Setup"},
+    {"name": "phase:1", "color": "0052CC", "description": "Phase 1: Real accuracy (M0)"},
+    {"name": "phase:2", "color": "0052CC", "description": "Phase 2: Grounded coach (RAG v1)"},
+    {"name": "phase:3", "color": "0052CC", "description": "Phase 3: Hosted backbone"},
+    {"name": "phase:4", "color": "0052CC", "description": "Phase 4: Scale and harden"},
+    {"name": "phase:5", "color": "0052CC", "description": "Phase 5: Polish and ship core"},
+    {"name": "phase:6", "color": "0052CC", "description": "Phase 6: TabGraph"},
+    {"name": "phase:7", "color": "0052CC", "description": "Phase 7: JamRoom"},
+    {"name": "phase:8", "color": "0052CC", "description": "Phase 8: ToneLab"},
+    {"name": "phase:9", "color": "0052CC", "description": "Phase 9: Final polish"},
+    {"name": "area:engine", "color": "5319E7", "description": "Python analysis engine (src/coreguitar)"},
+    {"name": "area:rag", "color": "D93F0B", "description": "Retrieval, LLM coach and verification"},
+    {"name": "area:backend", "color": "0E8A16", "description": "APIs, workers, events and storage"},
+    {"name": "area:frontend", "color": "FBCA04", "description": "React/TypeScript studio (web/)"},
+    {"name": "area:infra", "color": "006B75", "description": "CI, deployment, observability and load"},
+    {"name": "area:docs", "color": "0075CA", "description": "Design doc, ADRs, README and reports"},
+    {"name": "area:eval", "color": "C2E0C6", "description": "Datasets, metrics and evaluation"},
+    {"name": "gate", "color": "B60205", "description": "Roadmap phase gate"}
+  ],
+  "milestones": [
+    {"title": "Phase 0 Setup", "due_on": "2027-01-03", "description": "CI, docs skeleton, plan as GitHub issues. Jan 1–3."},
+    {"title": "Phase 1 M0", "due_on": "2027-01-17", "description": "Real accuracy (M0): analyzer calibrated on real takes. Jan 4–17. Gate A."},
+    {"title": "Phase 2 RAG v1", "due_on": "2027-02-07", "description": "Grounded coach (RAG v1): hybrid retrieval, verifier, evals. Jan 18 – Feb 7. Gate B."},
+    {"title": "Phase 3 Hosted backbone", "due_on": "2027-03-07", "description": "Multi-user, event-driven, deployed. Feb 8 – Mar 7. Gate C."},
+    {"title": "Phase 4 Scale & harden", "due_on": "2027-03-28", "description": "Load, chaos, LLM gateway, backfill. Mar 8–28. Gate D."},
+    {"title": "Phase 5 Ship core", "due_on": "2027-04-11", "description": "Buffer, docs, demo, users, resume v1. Mar 29 – Apr 11. Gate: Core shipped. Hard rule: if the core is not shipped by Apr 11, do not start any module."},
+    {"title": "Phase 6 TabGraph", "due_on": "2027-05-02", "description": "Music-aware song and lick search. Apr 12 – May 2. Gate: nDCG@10 + p95."},
+    {"title": "Phase 7 JamRoom", "due_on": "2027-05-30", "description": "Multiplayer shared-clock practice rooms. May 3–30. Gate: clock sync + fan-out."},
+    {"title": "Phase 8 ToneLab", "due_on": "2027-06-20", "description": "Closed-loop tone matching for owned gear. May 31 – Jun 20. Gate: schema-valid rate + calibration."},
+    {"title": "Phase 9 Final polish", "due_on": "2027-06-27", "description": "Final docs, ADRs 013–020, demo v2, resume v2. Jun 21–27. Gate: Done."}
+  ],
+  "issues": [
+    {
+      "kind": "week",
+      "title": "W00 — CI, docs skeleton and plan as GitHub issues",
+      "milestone": "Phase 0 Setup",
+      "labels": ["phase:0", "area:infra", "area:docs"],
+      "dates": "Jan 1–3, 2027",
+      "goal": "CI, docs skeleton and the plan as GitHub issues.",
+      "tasks": [
+        "GitHub Actions CI: backend (pytest, golden check), frontend (typecheck, lint, Vitest, build), e2e (Playwright, nightly + manual).",
+        "PR template: Summary, Changes, Testing, Tradeoffs, Risks, Uncertainties, Metric recorded.",
+        "`docs/design/hosted-mode.md` (skeleton), `docs/adr/` (template + index), `docs/log.md`, `docs/results/README.md`, `docs/plan/roadmap.md`.",
+        "GitHub milestones (one per phase) and one issue per week."
+      ],
+      "exit_criteria": ["CI green on `main`.", "Issue board exists."],
+      "links": ["#phase-0-setup-jan-13"]
+    },
+    {
+      "kind": "week",
+      "title": "W01 — Record and label 30 M0 takes",
+      "milestone": "Phase 1 M0",
+      "labels": ["phase:1", "area:eval", "area:engine"],
+      "dates": "Jan 4–10, 2027",
+      "goal": "30 labelled real takes across three input paths, and an `ANALYZER_VERSION` in every result.",
+      "tasks": [
+        "Record 30 takes on MacBook mic, iPhone and USB processor, following `docs/m0-protocol.md`.",
+        "Label them with `docs/label-template.json`.",
+        "Add Audacity onset labels to at least 10 takes.",
+        "Add an `ANALYZER_VERSION` constant, include it in the result and the analysis envelope, and test it."
+      ],
+      "exit_criteria": [
+        "30 takes recorded and labelled; at least 10 with onset labels.",
+        "`ANALYZER_VERSION` is in the result and the analysis envelope, covered by a test."
+      ],
+      "metric": "Labelled takes (target 30) and takes with onset labels (target ≥ 10), per input path.",
+      "links": ["#phase-1-real-accuracy-m0-weeks-12", "docs/m0-protocol.md", "docs/label-template.json"]
+    },
+    {
+      "kind": "week",
+      "title": "W02 — Tune thresholds on real takes and write the M0 report",
+      "milestone": "Phase 1 M0",
+      "labels": ["phase:1", "area:eval", "area:engine", "area:infra", "area:docs"],
+      "dates": "Jan 11–17, 2027",
+      "goal": "Thresholds tuned on real audio, a real-take CI regression gate, and a published M0 report.",
+      "tasks": [
+        "Record 20–30 more takes (at least 8 deliberate errors each for late, wrong, missed, extra and rushing).",
+        "Run `coreguitar evaluate` and tune `config.py` thresholds.",
+        "Commit about 10 short takes of your own playing to `tests/fixtures/real/` (needs a `.gitignore` exception).",
+        "Add a CI regression gate on the real takes.",
+        "Write `docs/results/m0-report.md`.",
+        "Rewrite README \"Known limits\" from the data."
+      ],
+      "exit_criteria": [
+        "`docs/results/m0-report.md` merged.",
+        "CI regression gate on `tests/fixtures/real/` runs on every PR.",
+        "Gate A issue closed."
+      ],
+      "metric": "Gate A: per-finding recall, onset F1 and p90 timing error on real audio.",
+      "links": ["#phase-1-real-accuracy-m0-weeks-12", "docs/m0-protocol.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W03 — Ollama adapter, knowledge docs and hybrid index",
+      "milestone": "Phase 2 RAG v1",
+      "labels": ["phase:2", "area:rag"],
+      "dates": "Jan 18–24, 2027",
+      "goal": "An indexed, searchable knowledge base for the grounded coach.",
+      "tasks": [
+        "Reusable Ollama adapter.",
+        "60–100 `knowledge/*.md` docs with `finding_types` front-matter.",
+        "Chunking.",
+        "Cached embedder.",
+        "SQLite FTS5 + vector index.",
+        "`coreguitar rag index/search`."
+      ],
+      "exit_criteria": ["`coreguitar rag index` and `coreguitar rag search` work over the knowledge docs."],
+      "metric": "Knowledge docs indexed (target 60–100).",
+      "links": ["#phase-2-grounded-coach-rag-v1-weeks-35", "docs/rag/rag-v1-local-first-guide.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W04 — Hybrid retrieval, verifier and the ask endpoint",
+      "milestone": "Phase 2 RAG v1",
+      "labels": ["phase:2", "area:rag", "area:backend"],
+      "dates": "Jan 25–31, 2027",
+      "goal": "Answers grounded in retrieved docs and findings, verified before they are shown.",
+      "tasks": [
+        "Hybrid retrieval (BM25, dense, finding tags → RRF).",
+        "Deterministic findings context.",
+        "Refusal gate.",
+        "JSON-schema output.",
+        "Verifier for citations, numbers and chord spellings, with a findings-only fallback.",
+        "`POST /api/takes/{id}/analyses/{id}/ask`."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-2-grounded-coach-rag-v1-weeks-35", "docs/rag/rag-v1-local-first-guide.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W05 — RAG golden datasets, evals and citation UI",
+      "milestone": "Phase 2 RAG v1",
+      "labels": ["phase:2", "area:rag", "area:eval", "area:frontend"],
+      "dates": "Feb 1–7, 2027",
+      "goal": "Measured retrieval and answer quality, gated in CI, visible in the UI.",
+      "tasks": [
+        "Golden datasets (60 retrieval rows, 40 answer rows).",
+        "recall@k, MRR, verified-claim rate, refusal accuracy.",
+        "Ablation table.",
+        "Deterministic CI gate.",
+        "UI panel with citation playback.",
+        "`docs/results/rag-v1-eval.md`."
+      ],
+      "exit_criteria": ["`docs/results/rag-v1-eval.md` merged.", "Gate B issue closed."],
+      "metric": "Gate B: recall@k, MRR, verified-claim rate and refusal accuracy, as an ablation table.",
+      "links": ["#phase-2-grounded-coach-rag-v1-weeks-35", "docs/rag/rag-v1-local-first-guide.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W06 — Hosted design doc, ADRs 001–006 and API skeleton",
+      "milestone": "Phase 3 Hosted backbone",
+      "labels": ["phase:3", "area:backend", "area:docs", "area:infra"],
+      "dates": "Feb 8–14, 2027",
+      "goal": "Design written first, then an API that accepts idempotent uploads.",
+      "tasks": [
+        "Write `hosted-mode.md` and ADRs 001–006 first.",
+        "Layout: `services/api` (Java 21, Spring Boot 3, Gradle), `services/worker` (Python, imports coreguitar), `contracts/` (event JSON Schema + OpenAPI), `deploy/docker-compose.hosted.yml` (Postgres 16 + pgvector, Redpanda, MinIO, Redis, Grafana/Tempo/Prometheus).",
+        "Auth.",
+        "Flyway V1.",
+        "Presigned upload.",
+        "`POST /takes/{id}/complete` with `Idempotency-Key`.",
+        "Testcontainers."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-3-hosted-backbone-weeks-69", "docs/design/hosted-mode.md", "docs/adr/README.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W07 — Outbox relay, topics and workers",
+      "milestone": "Phase 3 Hosted backbone",
+      "labels": ["phase:3", "area:backend"],
+      "dates": "Feb 15–21, 2027",
+      "goal": "Uploads flow through events to analysis results, with the API as the only Postgres writer.",
+      "tasks": [
+        "Outbox relay (`FOR UPDATE SKIP LOCKED`).",
+        "Topics `take.uploaded`, `analysis.requested`, `analysis.completed`.",
+        "Ingest worker (ffmpeg normalize, S3 → S3).",
+        "Analysis worker runs `analyze()` in a subprocess with a timeout.",
+        "The API is the only Postgres writer and upserts on `(take_id, request_hash, analyzer_version)`."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-3-hosted-backbone-weeks-69", "docs/design/hosted-mode.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W08 — Retries, DLQ, SSE status and tracing",
+      "milestone": "Phase 3 Hosted backbone",
+      "labels": ["phase:3", "area:backend", "area:frontend"],
+      "dates": "Feb 22–28, 2027",
+      "goal": "Failures are retried, quarantined and replayable; clients see live status; requests are traceable.",
+      "tasks": [
+        "Manual offset commits.",
+        "Retry topics (1 min, 10 min).",
+        "DLQ with a replay CLI.",
+        "Poison-message classification.",
+        "SSE status via Redis pub/sub.",
+        "Hosted-mode client with `EventSource`.",
+        "OpenTelemetry context in Kafka headers."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-3-hosted-backbone-weeks-69", "docs/design/hosted-mode.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W09 — Deploy, backups, SLOs and first chaos run",
+      "milestone": "Phase 3 Hosted backbone",
+      "labels": ["phase:3", "area:infra"],
+      "dates": "Mar 1–7, 2027",
+      "goal": "Hosted mode on a public URL, backed up, observed, and chaos-tested.",
+      "tasks": [
+        "VPS + Caddy TLS.",
+        "Nightly `pg_dump` and one tested restore.",
+        "Dashboards and SLOs.",
+        "Chaos run of 1,000 jobs with `kill -9` plus a reconciliation query.",
+        "Invite 5 friends."
+      ],
+      "exit_criteria": ["Gate C issue closed."],
+      "metric": "Gate C: lost and duplicate results in the 1,000-job chaos run (target 0 and 0).",
+      "links": ["#phase-3-hosted-backbone-weeks-69", "docs/design/hosted-mode.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W10 — Load tests, profiling, autoscaling and rate limits",
+      "milestone": "Phase 4 Scale & harden",
+      "labels": ["phase:4", "area:infra", "area:backend", "area:eval"],
+      "dates": "Mar 8–14, 2027",
+      "goal": "Known behaviour under steady, spike and soak load, with scaling and rate limits in place.",
+      "tasks": [
+        "k6 steady, spike (10×) and 1-hour soak.",
+        "py-spy profiling with before/after numbers.",
+        "Lag-based worker autoscaling.",
+        "Redis token-bucket rate limits returning 429 with `Retry-After`."
+      ],
+      "exit_criteria": [],
+      "metric": "k6 steady/spike/soak results against the NFR targets, and py-spy before/after numbers.",
+      "links": ["#phase-4-scale-and-harden-weeks-1012", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W11 — Hosted coach, LLM gateway and pgvector ablation",
+      "milestone": "Phase 4 Scale & harden",
+      "labels": ["phase:4", "area:rag", "area:backend", "area:eval"],
+      "dates": "Mar 15–21, 2027",
+      "goal": "The grounded coach running in hosted mode behind a budgeted, resilient LLM gateway.",
+      "tasks": [
+        "Hosted coach service with a pgvector adapter.",
+        "LLM gateway (Ollama + one opt-in cloud model, budgets, circuit breaker, exact cache, theory-only semantic cache, cost metering, SSE streaming).",
+        "SQLite-exact vs pgvector-HNSW ablation."
+      ],
+      "exit_criteria": [],
+      "metric": "SQLite-exact vs pgvector-HNSW ablation.",
+      "links": ["#phase-4-scale-and-harden-weeks-1012", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W12 — Analyzer v2 backfill, deletion and hosted report",
+      "milestone": "Phase 4 Scale & harden",
+      "labels": ["phase:4", "area:backend", "area:engine", "area:eval", "area:docs"],
+      "dates": "Mar 22–28, 2027",
+      "goal": "Backfill and deletion proven, and every NFR measured in one report.",
+      "tasks": [
+        "Analyzer v2 via the backfill topic with live p95 unchanged.",
+        "Deletion cascade and 30-day S3 lifecycle.",
+        "Final load, chaos and eval runs in `docs/results/hosted-report.md`."
+      ],
+      "exit_criteria": ["`docs/results/hosted-report.md` merged.", "Gate D issue closed."],
+      "metric": "Gate D: every NFR measured; live p95 during the analyzer v2 backfill.",
+      "links": ["#phase-4-scale-and-harden-weeks-1012", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W13 — Buffer week",
+      "milestone": "Phase 5 Ship core",
+      "labels": ["phase:5"],
+      "dates": "Mar 29 – Apr 4, 2027",
+      "goal": "Buffer: finish work that slipped from Phases 1–4.",
+      "tasks": [
+        "First week of Phase 5 is buffer.",
+        "If behind, cut in the slip-policy order; never cut the items on the \"never cut\" list."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-5-polish-and-ship-mar-29--apr-11", "#slip-policy"]
+    },
+    {
+      "kind": "week",
+      "title": "W14 — Polish and ship the core",
+      "milestone": "Phase 5 Ship core",
+      "labels": ["phase:5", "area:docs"],
+      "dates": "Apr 5–11, 2027",
+      "goal": "The core is shipped and documented, with real users.",
+      "tasks": [
+        "README rewrite.",
+        "Design doc.",
+        "ADRs 007–012.",
+        "Demo video.",
+        "Blog post.",
+        "Recruit 10–20 users.",
+        "Resume v1.",
+        "Stretch: MCP server."
+      ],
+      "exit_criteria": ["\"Core shipped\" gate issue closed."],
+      "links": ["#phase-5-polish-and-ship-mar-29--apr-11", "docs/adr/README.md"]
+    },
+    {
+      "kind": "week",
+      "title": "W15 — TabGraph ADRs, score-parse worker and interval encoding",
+      "milestone": "Phase 6 TabGraph",
+      "labels": ["phase:6", "area:backend", "area:docs"],
+      "dates": "Apr 12–18, 2027",
+      "goal": "Scores parsed into a key-independent interval encoding.",
+      "tasks": [
+        "ADRs.",
+        "Score-parse worker on `score.uploaded`.",
+        "Schema.",
+        "Interval encoding with property tests.",
+        "Copyright: user uploads stay private; the public catalogue is public-domain/CC only."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-6-tabgraph-weeks-1517"]
+    },
+    {
+      "kind": "week",
+      "title": "W16 — TabGraph search API, LLM query parser and UI",
+      "milestone": "Phase 6 TabGraph",
+      "labels": ["phase:6", "area:backend", "area:rag", "area:frontend"],
+      "dates": "Apr 19–25, 2027",
+      "goal": "Music-aware search integrated with \"Practise this\".",
+      "tasks": [
+        "Search API (GIN n-gram + text + vector → RRF + difficulty rerank).",
+        "Schema-validated LLM query parser.",
+        "UI."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-6-tabgraph-weeks-1517"]
+    },
+    {
+      "kind": "week",
+      "title": "W17 — TabGraph scale, nDCG eval and report",
+      "milestone": "Phase 6 TabGraph",
+      "labels": ["phase:6", "area:eval", "area:backend", "area:docs"],
+      "dates": "Apr 26 – May 2, 2027",
+      "goal": "Search quality and latency measured at 100k phrases.",
+      "tasks": [
+        "100k synthetic phrases.",
+        "40 labeled queries.",
+        "nDCG ablation.",
+        "`EXPLAIN ANALYZE` tuning.",
+        "Reindex via backfill.",
+        "`docs/results/tabgraph.md`."
+      ],
+      "exit_criteria": ["`docs/results/tabgraph.md` merged."],
+      "metric": "Module gate: nDCG@10 measured; search p95 at 100k phrases (target < 150 ms).",
+      "links": ["#phase-6-tabgraph-weeks-1517", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W18 — JamRoom ADRs, WebSocket gateway and presence",
+      "milestone": "Phase 7 JamRoom",
+      "labels": ["phase:7", "area:backend", "area:docs"],
+      "dates": "May 3–9, 2027",
+      "goal": "Shared-clock rooms with a versioned protocol. No network audio: each client generates its own click and backing track.",
+      "tasks": [
+        "ADRs.",
+        "TypeScript WebSocket gateway.",
+        "Versioned protocol with sequence numbers.",
+        "Presence."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-7-jamroom-weeks-1821"]
+    },
+    {
+      "kind": "week",
+      "title": "W19 — Clock sync, scheduled playback and drift harness",
+      "milestone": "Phase 7 JamRoom",
+      "labels": ["phase:7", "area:backend", "area:frontend", "area:eval"],
+      "dates": "May 10–16, 2027",
+      "goal": "Clients play in time from a shared clock.",
+      "tasks": [
+        "NTP-style clock sync.",
+        "Scheduled click and backing track.",
+        "Drift harness.",
+        "AI bandmate."
+      ],
+      "exit_criteria": [],
+      "metric": "Clock error p95 (target < 5 ms).",
+      "links": ["#phase-7-jamroom-weeks-1821", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W20 — Multi-node gateway, reconnect and room comparison",
+      "milestone": "Phase 7 JamRoom",
+      "labels": ["phase:7", "area:backend", "area:infra"],
+      "dates": "May 17–23, 2027",
+      "goal": "Rooms survive node changes and produce a round comparison.",
+      "tasks": [
+        "Multiple nodes, consistent hashing, Redis pub/sub.",
+        "Reconnect and resume.",
+        "Drain on deploy.",
+        "`room.round.ended` → analyses → room comparison."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-7-jamroom-weeks-1821"]
+    },
+    {
+      "kind": "week",
+      "title": "W21 — JamRoom load, chaos and report",
+      "milestone": "Phase 7 JamRoom",
+      "labels": ["phase:7", "area:eval", "area:infra", "area:docs"],
+      "dates": "May 24–30, 2027",
+      "goal": "Clock sync and fan-out measured under load and failure.",
+      "tasks": [
+        "k6 WebSocket load (1k sockets/node).",
+        "Gateway chaos.",
+        "`docs/results/jamroom.md`."
+      ],
+      "exit_criteria": ["`docs/results/jamroom.md` merged."],
+      "metric": "Module gate: clock error p95 (target < 5 ms) and p99 fan-out at 1k sockets/node (target < 100 ms).",
+      "links": ["#phase-7-jamroom-weeks-1821", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W22 — ToneLab device schemas and tone.py calibration",
+      "milestone": "Phase 8 ToneLab",
+      "labels": ["phase:8", "area:engine", "area:eval"],
+      "dates": "May 31 – Jun 6, 2027",
+      "goal": "Device settings modelled and `tone.py` calibrated against real knob sweeps.",
+      "tasks": [
+        "Device schemas for owned gear (Soran Dual Stomp, GA15II) plus 2–3 popular modellers.",
+        "Knob-sweep calibration of `tone.py`.",
+        "Spearman report."
+      ],
+      "exit_criteria": [],
+      "metric": "Spearman correlation from the knob-sweep calibration of `tone.py`.",
+      "links": ["#phase-8-tonelab-weeks-2224"]
+    },
+    {
+      "kind": "week",
+      "title": "W23 — Approved sources, polite fetcher and gear entities",
+      "milestone": "Phase 8 ToneLab",
+      "labels": ["phase:8", "area:rag", "area:backend"],
+      "dates": "Jun 7–13, 2027",
+      "goal": "Tone knowledge from approved sources only, indexed and linked to gear. No Reddit or forum scraping.",
+      "tasks": [
+        "Approved-source list.",
+        "Polite fetcher (robots, ETag, SimHash).",
+        "`source.fetched` → chunk and index.",
+        "Gear entity resolution in Postgres."
+      ],
+      "exit_criteria": [],
+      "links": ["#phase-8-tonelab-weeks-2224"]
+    },
+    {
+      "kind": "week",
+      "title": "W24 — ToneLab advisor and closed-loop eval",
+      "milestone": "Phase 8 ToneLab",
+      "labels": ["phase:8", "area:rag", "area:eval"],
+      "dates": "Jun 14–20, 2027",
+      "goal": "Closed-loop tone advice that is schema-valid and verified.",
+      "tasks": [
+        "Advisor with schema-constrained output and verifier.",
+        "Record → measure → adjust loop.",
+        "Eval."
+      ],
+      "exit_criteria": [],
+      "metric": "Module gate: schema-valid settings rate (target 100%) and calibration.",
+      "links": ["#phase-8-tonelab-weeks-2224", "#nfr-targets"]
+    },
+    {
+      "kind": "week",
+      "title": "W25 — Final docs, ADRs 013–020, demo v2 and resume v2",
+      "milestone": "Phase 9 Final polish",
+      "labels": ["phase:9", "area:docs"],
+      "dates": "Jun 21–27, 2027",
+      "goal": "Final documentation and demo for the full project.",
+      "tasks": ["Final docs.", "ADRs 013–020.", "Demo v2.", "Resume v2."],
+      "exit_criteria": [],
+      "links": ["#timeline", "#definition-of-done", "docs/adr/README.md"]
+    },
+    {
+      "kind": "gate",
+      "title": "Gate A — Analyzer accuracy measured on real audio",
+      "milestone": "Phase 1 M0",
+      "labels": ["gate", "phase:1", "area:eval"],
+      "goal": "Analyzer calibrated on real takes.",
+      "tasks": ["Report per-finding recall, onset F1 and p90 timing error on real audio in `docs/results/m0-report.md`."],
+      "exit_criteria": ["Per-finding recall, onset F1 and p90 timing error on real audio are published."],
+      "metric": "Per-finding recall, onset F1, p90 timing error (real audio only).",
+      "links": ["#phase-1-real-accuracy-m0-weeks-12", "docs/results/README.md"]
+    },
+    {
+      "kind": "gate",
+      "title": "Gate B — RAG v1 ablation table with real numbers",
+      "milestone": "Phase 2 RAG v1",
+      "labels": ["gate", "phase:2", "area:rag", "area:eval"],
+      "goal": "Grounded coach quality measured.",
+      "tasks": ["Publish the ablation table in `docs/results/rag-v1-eval.md`."],
+      "exit_criteria": ["Ablation table with real numbers is published."],
+      "metric": "recall@k, MRR, verified-claim rate, refusal accuracy.",
+      "links": ["#phase-2-grounded-coach-rag-v1-weeks-35", "docs/results/README.md"]
+    },
+    {
+      "kind": "gate",
+      "title": "Gate C — Hosted mode live with zero lost or duplicate results",
+      "milestone": "Phase 3 Hosted backbone",
+      "labels": ["gate", "phase:3", "area:infra", "area:backend"],
+      "goal": "Multi-user, event-driven hosted mode deployed.",
+      "tasks": ["Verify the public URL, the chaos-run reconciliation and an end-to-end trace."],
+      "exit_criteria": ["Public URL.", "0 lost and 0 duplicate results.", "One end-to-end trace."],
+      "metric": "Lost and duplicate results in the 1,000-job chaos run (target 0 and 0).",
+      "links": ["#phase-3-hosted-backbone-weeks-69", "#nfr-targets"]
+    },
+    {
+      "kind": "gate",
+      "title": "Gate D — Every NFR measured",
+      "milestone": "Phase 4 Scale & harden",
+      "labels": ["gate", "phase:4", "area:eval", "area:infra"],
+      "goal": "Load, chaos, LLM gateway and backfill hardened and measured.",
+      "tasks": ["Measure every NFR in the roadmap NFR table and record it in `docs/results/hosted-report.md`."],
+      "exit_criteria": ["Every NFR measured."],
+      "metric": "Each NFR in the roadmap NFR table, against its target.",
+      "links": ["#phase-4-scale-and-harden-weeks-1012", "#nfr-targets"]
+    },
+    {
+      "kind": "gate",
+      "title": "Gate — Core shipped",
+      "milestone": "Phase 5 Ship core",
+      "labels": ["gate", "phase:5", "area:docs"],
+      "goal": "Core shipped by Apr 11. Hard rule: if the core is not shipped by Apr 11, do not start any module.",
+      "tasks": ["Confirm every Phase 5 item is done: README rewrite, design doc, ADRs 007–012, demo video, blog post, 10–20 users, resume v1."],
+      "exit_criteria": [
+        "README rewrite, design doc and ADRs 007–012 merged.",
+        "Demo video and blog post published.",
+        "10–20 users recruited.",
+        "Resume v1 done."
+      ],
+      "metric": "Number of real users (target 10–20).",
+      "links": ["#phase-5-polish-and-ship-mar-29--apr-11", "#definition-of-done"]
+    },
+    {
+      "kind": "bug",
+      "title": "Flaky: pitch.test.ts safety-limit test times out under a full Vitest run",
+      "milestone": "Phase 0 Setup",
+      "labels": ["phase:0", "area:frontend", "bug"],
+      "body": "## Summary\n\n`web/src/audio/pitch.test.ts` › \"stops at the safety limit, on device loss and on context interruption\" intermittently exceeds Vitest's default 5000 ms test timeout. Found in the Phase 0 baseline run on `main` @ `8c43ec1`. Not fixed in the Phase 0 PR (test and app code are out of scope there).\n\n## Evidence (Apple-silicon Mac, Node 22.17.0, 2026-12-31)\n\n- Full suite, `npm test` then `npm --prefix web test` ×3: **1 of 4 runs failed**, 3 passed (`Tests  310 passed (310)`).\n- Isolated, `npx vitest run src/audio/pitch.test.ts` ×3 (in `web/`): 3 of 3 passed, ~1.7 s per run.\n\n```text\n ❯ src/audio/pitch.test.ts (8 tests | 1 failed) 5146ms\n   × stops at the safety limit, on device loss and on context interruption 5004ms\n FAIL  src/audio/pitch.test.ts > stops at the safety limit, on device loss and on context interruption\nError: Test timed out in 5000ms.\n```\n\n## Likely cause\n\nThe test calls `vi.advanceTimersByTimeAsync(600100)`. `LivePitchInput` polls with `setInterval(tick, intervalMs)` and `intervalMs` defaults to 60, so about 10,000 async fake-timer ticks run in one test. Its wall time scales with CPU load and sits close to the 5 s default on slower machines or CI runners.\n\n## Options (decide in the fix PR)\n\n- Pass a larger `intervalMs` in this test so fewer ticks run, keeping the 10-minute assertion.\n- Or give this test an explicit timeout.\n\n## Exit criteria\n\n- [ ] Test passes in 20 consecutive full-suite runs locally and in CI.\n"
+    }
+  ]
+}
