@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
-from . import SCHEMA_VERSION, __version__
+from . import ANALYZER_VERSION, SCHEMA_VERSION, __version__
 from .audio import guitar_band, load_audio
 from .clicktrack import detect_clicks, known_grid
 from .config import DEFAULT, SR, Thresholds
@@ -41,6 +41,8 @@ def analyze(path: str | Path, exercise: Exercise | None = None, *, free_bpm: flo
     result: dict = {
         "schema_version": SCHEMA_VERSION,
         "app_version": __version__,
+        "analyzer_version": ANALYZER_VERSION,
+        "thresholds_hash": th.hash(),
         "analyzed_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "input": {"file": Path(path).name, "duration_s": round(len(y) / SR, 2), "native_sample_rate": native_sr,
                   "profile": input_profile},

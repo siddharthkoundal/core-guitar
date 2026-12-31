@@ -1,6 +1,8 @@
 {
   "schema_version": "1.0",
   "app_version": "0.1.0",
+  "analyzer_version": "1.0.0",
+  "thresholds_hash": "379ad88567e3",
   "input": {
     "file": "late.wav",
     "duration_s": 18.5,

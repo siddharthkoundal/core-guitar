@@ -15,6 +15,8 @@ pytest.importorskip("httpx", reason="Install .[app,dev] to run optional server t
 
 from fastapi.testclient import TestClient
 
+from coreguitar import ANALYZER_VERSION
+from coreguitar.config import DEFAULT
 from coreguitar.server.app import create_app
 from coreguitar.synth import TakeSpec, render_take
 
@@ -80,6 +82,8 @@ def test_upload_analyze_envelope_and_range(client, chromatic):
     job = wait_for(client, response.json()["analysis_id"])
     assert job["status"] == "done", job
     assert job["result"]["take_id"] == take["take_id"]
+    assert job["result"]["analyzer_version"] == ANALYZER_VERSION
+    assert job["result"]["thresholds_hash"] == DEFAULT.hash() == job["result"]["result"]["thresholds_hash"]
     assert job["result"]["result"]["quality"]["verdict"] == "ok"
     assert job["result"]["result"]["summary"]["alignment"]["match"] == 24
     assert client.delete(f"/api/takes/{take['take_id']}").status_code == 204
