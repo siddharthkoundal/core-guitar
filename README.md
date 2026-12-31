@@ -1,5 +1,7 @@
 # core-guitar
 
+[![CI](https://github.com/siddharthkoundal/core-guitar/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharthkoundal/core-guitar/actions/workflows/ci.yml)
+
 A personal practice-feedback tool for guitar. You play, record, analyse, get
 specific feedback, and retry.
 
@@ -423,3 +425,5 @@ proxy for the GA15II overdrive, so it needs real takes.
 | M2 (later) | SQLite practice history and richer session browsing; explicitly deferred from Stage 1A |
 | M3 | Local Ollama Q&A grounded in the findings JSON (cites finding IDs, refuses to guess beyond the measurements) |
 | M4 | Retry comparison of the same passage across attempts |
+
+The full 2027 plan (phases, weekly milestones, gates and NFR targets) is in [docs/plan/roadmap.md](docs/plan/roadmap.md).
