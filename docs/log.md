@@ -66,6 +66,10 @@ The CI run links for this branch are in its pull request.
 - None blocking. Known flaky Vitest test (`pitch.test.ts` "stops at the safety limit, on device
   loss and on context interruption" timed out at 5000 ms once) is filed as #32, not fixed
   here.
+- The first CI run showed that the golden CLI snapshots differ on Linux x86_64 (`attack_rise_db`
+  `32.798` vs `32.7982`, `cents` `-0.0` vs `0.0`) while passing on macOS arm64 with the same
+  package versions. Filed as #34. Until it is fixed, CI deselects that test on Linux and runs it,
+  with the drift check, on `macos-latest`.
 
 ### Next week
 
