@@ -38,7 +38,29 @@ jobs:
         run: python -m venv .venv && .venv/bin/pip install -e ".[app,dev]"
 
       - name: Tests
-        run: .venv/bin/python -m pytest -q
+        # Golden snapshots differ in float rounding on Linux x86_64 (#34); the golden job checks them on macOS.
+        run: .venv/bin/python -m pytest -q --deselect tests/test_cli_golden.py::test_cli_text_and_json_match_golden_outputs
+
+  golden:
+    name: golden (macOS, Python 3.13)
+    # tests/golden was generated on macOS arm64; run the snapshot test and drift check there until #34 is fixed.
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # WAV takes are read with soundfile (bundled libsndfile), so ffmpeg is not needed here.
+      - name: Create .venv and install
+        run: python -m venv .venv && .venv/bin/pip install -e ".[app,dev]"
+
+      - name: Golden snapshot test
+        run: .venv/bin/python -m pytest -q tests/test_cli_golden.py
 
       - name: Golden drift check
         run: .venv/bin/python .agents/skills/synthetic-audio-testing/scripts/regen_golden.py --check
