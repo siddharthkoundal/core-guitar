@@ -249,7 +249,8 @@ def test_t19_out_of_tune_string_is_reported_as_a_group(run_take):
 
 # T20 low-confidence observations are omitted at the configured reporting floor.
 def test_t20_findings_obey_configured_confidence_floor(run_take, chromatic):
-    res = run_take(chromatic, TakeSpec(deviations_ms={5: 80}),
-                   th=Thresholds(min_finding_confidence=0.95))
+    th = Thresholds(min_finding_confidence=0.95)
+    res = run_take(chromatic, TakeSpec(deviations_ms={5: 80}), th=th)
     assert res["findings"] == []
     assert res["priorities"] == []
+    assert res["thresholds_hash"] == th.hash() != Thresholds().hash()

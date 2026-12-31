@@ -7,6 +7,8 @@ M0 exists to replace these with values measured on real recordings
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass, asdict
 
 
@@ -98,6 +100,9 @@ class Thresholds:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+    def hash(self) -> str:
+        return hashlib.sha256(json.dumps(self.to_dict(), sort_keys=True).encode()).hexdigest()[:12]
 
 
 DEFAULT = Thresholds()

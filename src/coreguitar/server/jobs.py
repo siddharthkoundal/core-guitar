@@ -159,6 +159,8 @@ class Jobs:
                     result = json.loads(output.read_text(encoding="utf-8"))
                     envelope = {
                         "analysis_id": analysis_id, "take_id": job.take_id,
+                        "analyzer_version": result["analyzer_version"],
+                        "thresholds_hash": result["thresholds_hash"],
                         "source": meta["source"], "request": job.request,
                         "track_settings": meta["track_settings"], "lossy": meta["lossy"],
                         "result": result,

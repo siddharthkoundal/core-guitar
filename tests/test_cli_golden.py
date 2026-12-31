@@ -7,7 +7,9 @@ from pathlib import Path
 
 import soundfile as sf
 
+from coreguitar import ANALYZER_VERSION
 from coreguitar.cli import main
+from coreguitar.config import DEFAULT, Thresholds
 from coreguitar.music import note_to_midi
 from coreguitar.reference import load_exercise
 from coreguitar.synth import TakeSpec, render_take
@@ -45,8 +47,15 @@ def test_cli_text_and_json_match_golden_outputs(tmp_path: Path, capsys) -> None:
         json_text = json.dumps(result, indent=2)
 
         assert footer == f"{json_path}\n"
+        assert result["analyzer_version"] == ANALYZER_VERSION
+        assert result["thresholds_hash"] == DEFAULT.hash()
         assert text == (GOLDEN_DIR / f"{case_name}.txt").read_text()
         assert json_text + "\n" == (GOLDEN_DIR / f"{case_name}.json").read_text()
+
+
+def test_thresholds_hash_is_stable_and_tracks_values() -> None:
+    assert Thresholds().hash() == DEFAULT.hash()
+    assert Thresholds(timing_tolerance_ms=21.0).hash() != DEFAULT.hash()
 
 
 def test_existing_commands_do_not_import_optional_server_dependencies():
